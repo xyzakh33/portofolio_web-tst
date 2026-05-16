@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MSABA_CORE.SYS | Muhamad Sakha Alfatwa Banyu Arta</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#3a3939",
+                        "background": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary": "#001a98",
+                        "secondary-fixed": "#d6e4f7",
+                        "surface": "#131313",
+                        "inverse-primary": "#ba1a0f",
+                        "on-secondary-fixed": "#0f1d2a",
+                        "secondary-fixed-dim": "#bac8da",
+                        "on-primary-container": "#ffac9f",
+                        "tertiary-container": "#002dea",
+                        "surface-container-high": "#2a2a2a",
+                        "primary": "#ffb4a8",
+                        "primary-fixed": "#ffdad4",
+                        "outline-variant": "#5c403c",
+                        "secondary": "#bac8da",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-container": "#3d4a5a",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-container": "#a30000",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#000d60",
+                        "on-secondary": "#243240",
+                        "outline": "#ab8983",
+                        "surface-container-highest": "#353534",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#acbacc",
+                        "surface-dim": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-background": "#e5e2e1",
+                        "on-surface-variant": "#e5beb7",
+                        "surface-tint": "#ffb4a8",
+                        "on-primary": "#690000",
+                        "inverse-surface": "#e5e2e1",
+                        "on-primary-fixed": "#410000",
+                        "tertiary-fixed": "#dfe0ff",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#0028d4",
+                        "surface-container": "#201f1f",
+                        "tertiary": "#bcc3ff",
+                        "on-tertiary-container": "#b5bdff",
+                        "on-primary-fixed-variant": "#930000",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#bcc3ff",
+                        "on-secondary-fixed-variant": "#3b4857"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "code-sm": ["JetBrains Mono"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "code-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D0D0D; color: #e5e2e1; }
+        .glass-panel { backdrop-filter: blur(12px); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(163, 0, 0, 0.2); border-radius: 0; }
+        .glass-panel:hover { border-color: #a30000; box-shadow: 0 0 15px rgba(163, 0, 0, 0.3); transform: translateY(-4px); transition: all 0.3s ease; }
+        .crimson-glow:hover { box-shadow: 0 0 15px rgba(163, 0, 0, 0.5); }
+        .terminal-table tr { border-bottom: 1px solid rgba(163, 0, 0, 0.1); }
+        .terminal-table th { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; color: #ffb4a8; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        @keyframes laser-scan {
+            0% { top: 0%; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .scan-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #a30000;
+            box-shadow: 0 0 8px #a30000, 0 0 12px #a30000;
+            pointer-events: none;
+            opacity: 0;
+        }
+        .profile-container:hover .scan-line {
+            animation: laser-scan 2s linear infinite;
+        }
+    </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-background/80 backdrop-blur-md text-primary font-label-caps text-label-caps docked full-width top-0 sticky border-b border-primary-container/20 z-50">
+<div class="flex justify-between items-center px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="font-code-sm text-code-sm font-bold tracking-tighter text-primary-container">MSABA_CORE.SYS</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-primary border-b border-primary-container pb-1 hover:-translate-y-1 transition-transform duration-300" href="#intel">INTEL</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:-translate-y-1 transition-transform duration-300" href="#projects">PROJECTS</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:-translate-y-1 transition-transform duration-300" href="#verification">VERIFICATION</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:-translate-y-1 transition-transform duration-300" href="#vault">VAULT</a>
+</nav>
+<button class="bg-primary-container text-white px-6 py-2 font-bold hover:glow-sm active:scale-95 transition-all">INITIATE_CONTACT</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- HERO SECTION -->
+<section class="min-h-[80vh] grid grid-cols-1 md:grid-cols-2 gap-12 items-center py-20 relative overflow-hidden" id="intel">
+<div class="absolute -right-20 top-20 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[400px] text-primary-container" style="font-variation-settings: 'wght' 100;">shield_lock</span>
+</div>
+<!-- Left Column -->
+<div class="flex flex-col items-start">
+<div class="inline-flex items-center gap-2 border border-primary-container/40 px-3 py-1 rounded-sm mb-8 bg-primary-container/5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-code-sm text-code-sm text-primary uppercase">Focused • Adaptable • Detail-Oriented</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 tracking-tight leading-[1.1]">
+                MUHAMAD SAKHA ALFATWA <br/> <span class="text-primary-container">BANYU ARTA</span>
+</h1>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant max-w-2xl mb-6">
+                Cyber Security Assurance | Focused on Governance, Risk, and Critical Infrastructure Security
+            </p>
+<p class="font-body-lg text-body-lg text-outline max-w-3xl mb-10">
+                With over 3.5 years of technical foundation at Telkom University, I specialize in architecting secure digital environments and mitigating risks across complex network infrastructures.
+            </p>
+<div class="flex flex-wrap gap-4 items-center">
+<button class="bg-primary-container text-on-background px-10 py-4 font-bold crimson-glow transition-all -translate-y-0 hover:-translate-y-1 flex items-center gap-3">
+<span class="material-symbols-outlined">download</span>
+                    Download CV
+                </button>
+<button class="border border-primary-container text-primary-container px-10 py-4 font-code-sm hover:bg-primary-container/10 transition-all">
+                    View GitHub
+                </button>
+</div>
+</div>
+<!-- Right Column -->
+<div class="relative flex justify-center md:justify-end">
+<div class="profile-container relative w-72 h-96 md:w-80 md:h-[450px] border border-primary-container/60 p-1 group">
+<div class="absolute inset-0 border border-primary-container scale-[1.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="relative w-full h-full overflow-hidden bg-surface-container-lowest">
+<img alt="Muhamad Sakha Alfatwa Banyu Arta" class="w-full h-full object-cover grayscale brightness-75 contrast-125" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="scan-line"></div>
+</div>
+<!-- Tech Accents -->
+<div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-primary-container"></div>
+<div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-primary-container"></div>
+</div>
+</div>
+</section>
+<!-- STATS BANNER -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-24">
+<div class="glass-panel p-8 flex flex-col items-center justify-center text-center">
+<span class="font-code-sm text-label-caps text-primary uppercase mb-2">Experience</span>
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface">3.5+ Y</div>
+<p class="font-code-sm text-outline mt-2">College &amp; Project Journey</p>
+</div>
+<div class="glass-panel p-8 flex flex-col items-center justify-center text-center">
+<span class="font-code-sm text-label-caps text-primary uppercase mb-2">Pen-Testing</span>
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface">0%</div>
+<p class="font-code-sm text-outline mt-2">Brute-Force Success Rate</p>
+</div>
+<div class="glass-panel p-8 flex flex-col items-center justify-center text-center">
+<span class="font-code-sm text-label-caps text-primary uppercase mb-2">Audit Accuracy</span>
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface">15/15</div>
+<p class="font-code-sm text-outline mt-2">NIST SP800-22 Tests Passed</p>
+</div>
+<div class="glass-panel p-8 flex flex-col items-center justify-center text-center">
+<span class="font-code-sm text-label-caps text-primary uppercase mb-2">Global Rank</span>
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface">#163</div>
+<p class="font-code-sm text-outline mt-2">Innovillage 2023 Top Rank</p>
+</div>
+</section>
+<!-- FEATURED PROJECTS -->
+<section class="py-20" id="projects">
+<div class="flex items-center gap-4 mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-widest">Featured Projects</h2>
+<div class="h-[1px] flex-grow bg-primary-container/20"></div>
+</div>
+<div class="grid grid-cols-1 gap-12">
+<!-- Project 1 -->
+<div class="glass-panel p-8">
+<div class="flex flex-col md:flex-row justify-between mb-8 gap-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">AirNav Indonesia - Cybersecurity Governance &amp; Asset Assurance</h3>
+<p class="font-body-md text-body-md text-outline">Comprehensive NIST CSF alignment for critical aviation infrastructure assets.</p>
+</div>
+<span class="material-symbols-outlined text-primary-container text-5xl">flight_takeoff</span>
+</div>
+<div class="overflow-x-auto border border-primary-container/20 bg-black/40 p-4">
+<table class="w-full terminal-table text-left border-collapse">
+<thead>
+<tr class="text-code-sm">
+<th class="py-3 px-4">FUNCTION</th>
+<th class="py-3 px-4">IDENTIFIER</th>
+<th class="py-3 px-4">STRATEGY</th>
+<th class="py-3 px-4">STATUS</th>
+</tr>
+</thead>
+<tbody class="font-code-sm text-on-surface-variant">
+<tr>
+<td class="py-4 px-4 text-primary">IDENTIFY</td>
+<td class="py-4 px-4">ID.AM</td>
+<td class="py-4 px-4 text-outline">Inventory management for air traffic control systems.</td>
+<td class="py-4 px-4"><span class="text-green-500 font-bold">[VERIFIED]</span></td>
+</tr>
+<tr>
+<td class="py-4 px-4 text-primary">PROTECT</td>
+<td class="py-4 px-4">PR.AC</td>
+<td class="py-4 px-4 text-outline">Access control implementation &amp; identity management.</td>
+<td class="py-4 px-4"><span class="text-green-500 font-bold">[VERIFIED]</span></td>
+</tr>
+<tr>
+<td class="py-4 px-4 text-primary">DETECT</td>
+<td class="py-4 px-4">DE.AE</td>
+<td class="py-4 px-4 text-outline">Anomalies and events monitoring in real-time logs.</td>
+<td class="py-4 px-4"><span class="text-yellow-500 font-bold">[MONITORING]</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="glass-panel p-8 flex flex-col md:flex-row gap-12">
+<div class="flex-1">
+<div class="font-code-sm text-primary uppercase mb-4 tracking-tighter flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">terminal</span> CRYPTOGRAPHIC_SECURITY_RESEARCH
+                    </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 leading-tight">Utilization of CSPRNG to Enhance the Security of TOTP in API-Based Authentication</h3>
+<p class="font-body-md text-body-md text-outline mb-8">
+                        This research investigates the critical failure points of standard pseudorandom generators in Time-based One-Time Passwords (TOTP). By integrating Cryptographically Secure Pseudo-Random Number Generators (CSPRNG), we achieve a higher entropy baseline for secure API handshakes.
+                    </p>
+<button class="bg-primary-container text-white px-8 py-3 font-bold crimson-glow flex items-center gap-2">
+                        Read Published Paper <span class="material-symbols-outlined">menu_book</span>
+</button>
+</div>
+<div class="w-full md:w-1/3 h-64 md:h-auto bg-surface-container-high border border-primary-container/10 overflow-hidden relative">
+<img alt="Security data visualization" class="w-full h-full object-cover opacity-40 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB85hstVjGWboYvRhgu4c8AYAXAH02CDufJtosFcnVNFI8Qeca6S400Ml8rJOhoM6CCBc1n8SmfED-6luCVVIxJm_UAojYwQ7RiPpyCNhMkgmIr2bf9NRgdiaRKNM6l2yQA7S7wtFuhqx0xAvr_d4_waUczuujAo5Dx6H_sh28fsOF1JK4XayrZLO18u2-la6GAmPoVeV32955BNR20SEd9y8GlAOr9DXf67yJR28gob0L-jSh193OnBijcIweW5DDlGM0t1llZxzA"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="p-4 bg-background/80 border border-primary-container font-code-sm text-primary text-center">
+                            ENCRYPTION_ACTIVE<br/>v.2.4.0_STABLE
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- EVIDENCE & VERIFICATION HUB -->
+<section class="py-20" id="verification">
+<div class="flex flex-col mb-16">
+<div class="flex items-center gap-4 mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-widest">VERIFIED EVIDENCE &amp; CREDENTIALS</h2>
+<div class="h-[1px] flex-grow bg-primary-container/20"></div>
+</div>
+<p class="font-code-sm text-outline uppercase tracking-wider">Interactive vault containing official certificates, academic records, and on-field implementation logs.</p>
+</div>
+<!-- Tabs -->
+<div class="flex gap-4 mb-10 overflow-x-auto pb-2">
+<button class="bg-primary-container text-white px-6 py-2 font-code-sm">ALL_DATA</button>
+<button class="border border-primary-container/20 text-outline hover:text-primary transition-colors px-6 py-2 font-code-sm">CERTIFICATES</button>
+<button class="border border-primary-container/20 text-outline hover:text-primary transition-colors px-6 py-2 font-code-sm">ACTIVITY_LOGS</button>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="md:col-span-2 glass-panel p-8 flex flex-col justify-between group">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary-container text-4xl">verified</span>
+<div class="flex gap-2">
+<button class="p-2 border border-primary-container/30 hover:bg-primary-container/10 transition-colors" title="Preview">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<button class="p-2 border border-primary-container/30 hover:bg-primary-container/10 transition-colors" title="Download">
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</div>
+<h4 class="font-headline-sm text-on-surface mb-2">Sertifikat Magenta</h4>
+<p class="font-code-sm text-outline-variant uppercase">Credential ID: MGN-2023-00452</p>
+</div>
+<div class="mt-8 text-primary-container font-bold text-sm tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                    AUTHENTICITY_CONFIRMED
+                </div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel p-6 flex flex-col justify-between group">
+<div class="flex justify-between mb-4">
+<span class="material-symbols-outlined text-primary-container">shield</span>
+<button class="p-2 border border-primary-container/30 hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+<div>
+<h4 class="font-body-lg font-bold text-on-surface mb-1">IBM Cybersecurity</h4>
+<p class="text-xs text-outline uppercase font-code-sm">Analyst Specialization</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel p-6 flex flex-col justify-between group">
+<div class="flex justify-between mb-4">
+<span class="material-symbols-outlined text-primary-container">rocket_launch</span>
+<button class="p-2 border border-primary-container/30 hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+</div>
+<div>
+<h4 class="font-body-lg font-bold text-on-surface mb-1">Innovillage</h4>
+<p class="text-xs text-outline uppercase font-code-sm">Top 163 Global Rank</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="md:col-span-4 glass-panel p-8 flex items-center justify-between group">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary-container text-4xl">article</span>
+<div>
+<h4 class="font-headline-sm text-on-surface mb-1">IEEE Research Paper</h4>
+<p class="font-body-md text-outline">Utilization of CSPRNG in TOTP Authentication Mechanisms</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 border border-primary-container/40 px-6 py-2 font-code-sm hover:bg-primary-container/10 transition-all">
+<span class="material-symbols-outlined text-sm">visibility</span> PREVIEW
+                    </button>
+<button class="bg-primary-container text-on-background px-6 py-2 font-code-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span> GET_PDF
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- CONTACT & CV VAULT -->
+<section class="py-20 mb-24 border-t border-primary-container/10" id="vault">
+<div class="flex items-center gap-4 mb-16">
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-widest">CONTACT &amp; CV VAULT</h2>
+<div class="h-[1px] flex-grow bg-primary-container/20"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Left Column: CV Vault -->
+<div class="glass-panel p-10 flex flex-col items-center justify-center text-center">
+<div class="mb-8">
+<span class="material-symbols-outlined text-6xl text-primary-container/50 mb-4">folder_managed</span>
+<h4 class="font-headline-sm text-on-surface uppercase tracking-wider mb-2">OFFICIAL DOCUMENT COMPLIANCE</h4>
+<p class="font-code-sm text-outline">Personnel file integrity verification: STABLE</p>
+</div>
+<button class="group relative w-full border border-primary-container py-6 flex flex-col items-center gap-2 overflow-hidden transition-all duration-500 hover:bg-primary-container">
+<div class="flex items-center gap-3 relative z-10">
+<span class="material-symbols-outlined text-primary group-hover:text-background transition-colors">description</span>
+<span class="font-bold text-primary group-hover:text-background tracking-[0.2em] transition-colors">DOWNLOAD FULL CV (PDF)</span>
+</div>
+<div class="bg-primary-container/10 px-3 py-1 text-[10px] font-code-sm text-primary group-hover:bg-white/20 group-hover:text-white transition-all relative z-10">
+                        FILE_SIZE: 1.4 MB | REV: 2024.12
+                    </div>
+</button>
+</div>
+<!-- Right Column: Secure Channels -->
+<div class="flex flex-col gap-6">
+<h4 class="font-code-sm text-primary tracking-[0.3em] mb-2 uppercase">Direct Secure Channels</h4>
+<div class="space-y-4">
+<!-- Email -->
+<div class="flex items-center justify-between p-4 border border-primary-container/10 hover:border-primary-container/40 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container">mail</span>
+<span class="font-code-sm text-on-surface-variant">official.mhmdsakha@gmail.com</span>
+</div>
+<a class="text-[10px] font-bold text-primary border border-primary/40 px-3 py-1 hover:bg-primary hover:text-background transition-all uppercase" href="mailto:official.mhmdsakha@gmail.com">Launch Mail</a>
+</div>
+<!-- LinkedIn -->
+<div class="flex items-center justify-between p-4 border border-primary-container/10 hover:border-primary-container/40 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container">link</span>
+<span class="font-code-sm text-on-surface-variant">linkedin.com/in/mhmdsakhaaa</span>
+</div>
+<a class="text-[10px] font-bold text-primary border border-primary/40 px-3 py-1 hover:bg-primary hover:text-background transition-all uppercase" href="https://linkedin.com/in/mhmdsakhaaa" target="_blank">Redirect</a>
+</div>
+<!-- WhatsApp -->
+<div class="flex items-center justify-between p-4 border border-primary-container/10 hover:border-primary-container/40 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container">chat_bubble</span>
+<span class="font-code-sm text-on-surface-variant">+62 851-5821-1624</span>
+</div>
+<a class="text-[10px] font-bold text-primary border border-primary/40 px-3 py-1 hover:bg-primary hover:text-background transition-all uppercase" href="https://wa.me/6285158211624" target="_blank">Ping Chat</a>
+</div>
+<!-- Location -->
+<div class="flex items-center justify-between p-4 border border-primary-container/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container">location_on</span>
+<span class="font-code-sm text-on-surface-variant">Jakarta, Indonesia</span>
+</div>
+<div class="text-[10px] font-bold text-outline-variant border border-outline-variant/40 px-3 py-1 uppercase">Geolocation_Active</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-background border-t border-primary-container/10 pt-12 pb-8 max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+<div class="mb-8 md:mb-0">
+<span class="font-code-sm font-bold text-primary tracking-widest uppercase">MSABA_COMMAND.SYS</span>
+<p class="font-code-sm text-on-surface-variant mt-2 text-xs normal-case tracking-normal">© 2024 MSABA_COMMAND. ALL RIGHTS RESERVED. ENCRYPTION ACTIVE.</p>
+</div>
+<div class="flex gap-8 font-code-sm text-xs">
+<a class="text-outline hover:text-primary transition-colors" href="#">SYSTEM_STATUS</a>
+<a class="text-outline hover:text-primary transition-colors" href="#">PRIVACY_PROTOCOL</a>
+<a class="text-outline hover:text-primary transition-colors" href="#">ENCRYPTION_KEYS</a>
+</div>
+</div>
+<div class="h-[1px] w-full bg-primary-container/10 mb-8"></div>
+<div class="flex flex-col items-center justify-center gap-6">
+<div class="flex gap-8">
+<a class="font-code-sm text-xs text-outline-variant hover:text-primary transition-all" href="#">GMAIL</a>
+<a class="font-code-sm text-xs text-outline-variant hover:text-primary transition-all" href="#">LINKEDIN</a>
+<a class="font-code-sm text-xs text-outline-variant hover:text-primary transition-all" href="#">GITHUB</a>
+<a class="font-code-sm text-xs text-outline-variant hover:text-primary transition-all" href="#">WHATSAPP</a>
+</div>
+<div class="text-primary font-code-sm font-bold tracking-[0.5em] text-sm uppercase">
+            KIITOS • THANK YOU • DANKE
+        </div>
+</div>
+</footer>
+</body></html>
